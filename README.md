@@ -3,14 +3,17 @@
 A fresh, responsive recipe library for Recipes.Callow.Cloud.
 
 ## Current build
-- Modern collection homepage with responsive layout.
-- Search and category filters.
-- Recipe detail dialog and print controls.
-- Structured recipe catalogue in `recipes.js`.
-- Separate styling and behaviour files.
+- Responsive collection homepage with a refreshed editorial-style design.
+- Search by recipe title and category filters.
+- Accessible recipe cards and individual recipe detail views using shareable URL fragments.
+- Ingredients, method and allergen sections ready for verified source content.
+- Individual recipe printing and collection printing.
+- Structured catalogue in `recipes.js`; layout and behaviour are kept in separate files.
 
 ## Content migration
-The existing collection is recorded as 55 recipes. This first UI build currently includes 36 verified recipe titles from the earlier catalogue record. Full ingredient quantities, methods, allergen notes and the remaining titles still need to be imported from the original recipe sheets. Missing details are deliberately not invented.
+The original collection contains 55 recipe sheets. The current catalogue contains 36 verified titles. The original source sheets are still required to migrate all 55 titles and their exact ingredients, quantities, methods and allergen notes. Missing details are deliberately not invented. Allergen information must be checked against the source sheets before recipes are treated as complete.
+
+The original recipes were stored in the private Joey — The Project Studio project under “BTEC recipes”. Retrieve those source sheets for the content migration.
 
 ## Preview
 Open `index.html` in a browser, or serve the repository with a static web server.

@@ -1,1 +1,54 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ef"><title>Recipes — The kitchen collection</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><header><a class="brand" href="#"><b>R</b> recipes<span>.</span></a><nav><a href="#collection">Collection</a><a href="#about">About</a></nav><button id="printAll">Print collection ↗</button></header><main><section class="hero"><div><small>✳ &nbsp; THE RECIPE COLLECTION</small><h1>Good food.<br><i>Made to be shared.</i></h1><p>A little library of much-loved meals, family favourites and things worth making again.</p><a class="link" href="#collection">Explore the collection ↓</a></div><div class="art"><div class="plate"><span>🥗</span></div><label>A collection<br>for every day</label></div></section><section id="collection" class="collection"><div class="heading"><div><small>FIND SOMETHING DELICIOUS</small><h2>The collection<span>.</span></h2></div><p id="count"></p></div><label class="search">⌕ <input id="search" placeholder="Search recipes..." type="search"></label><div id="filters" class="filters"><button class="active" data-cat="All">All recipes</button><button data-cat="Chicken">Chicken</button><button data-cat="Meat">Meat</button><button data-cat="Vegetarian">Vegetarian</button><button data-cat="Baking">Baking</button><button data-cat="Other">Other</button></div><div id="grid" class="grid"></div><p class="notice"><b>✳ &nbsp; The collection is being refreshed.</b><br>The new design is in place. Original ingredients, methods and allergen notes will be imported and checked before the library is complete.</p></section><section id="about" class="about"><div><small>A PLACE AT THE TABLE</small><h2>Recipes worth<br><i>coming back to.</i></h2></div><p>From quick midweek dinners to weekend baking, find the recipes you love, keep the details close and print a copy for the kitchen.</p></section></main><footer><a class="brand" href="#"><b>R</b> recipes<span>.</span></a><span>Made for good food and good company.</span><span>© <span id="year"></span> Recipes</span></footer><dialog id="detail"><button class="close" id="close">×</button><div id="detailBody"></div></dialog><script src="recipes.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Browse the Recipes collection: family favourites, everyday meals and baking. Search, explore and print recipe sheets.">
+  <title>Recipes — The kitchen collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#" aria-label="Recipes home"><b>R</b> recipes<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#collection">Collection</a><a href="#about">About</a></nav>
+    <button id="printAll" type="button">Print collection ↗</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <small>✳ &nbsp; THE RECIPE COLLECTION</small>
+        <h1>Good food.<br><i>Made to be shared.</i></h1>
+        <p>A little library of much-loved meals, family favourites and things worth making again.</p>
+        <a class="link" href="#collection">Explore the collection ↓</a>
+      </div>
+      <div class="art" aria-hidden="true"><div class="plate"><span>🥗</span></div><label>A collection<br>for every day</label></div>
+    </section>
+    <section id="collection" class="collection">
+      <div class="heading"><div><small>FIND SOMETHING DELICIOUS</small><h2>The collection<span>.</span></h2></div><p id="count" aria-live="polite"></p></div>
+      <label class="search">⌕ <input id="search" placeholder="Search recipes..." type="search" aria-label="Search recipes"></label>
+      <div id="filters" class="filters" aria-label="Filter by category">
+        <button class="active" data-cat="All" type="button">All recipes</button>
+        <button data-cat="Chicken" type="button">Chicken</button>
+        <button data-cat="Meat" type="button">Meat</button>
+        <button data-cat="Vegetarian" type="button">Vegetarian</button>
+        <button data-cat="Baking" type="button">Baking</button>
+        <button data-cat="Other" type="button">Other</button>
+      </div>
+      <div id="grid" class="grid" aria-label="Recipe results"></div>
+      <p class="notice"><b>✳ &nbsp; The collection is being refreshed.</b><br>Recipe titles and the new browsing experience are in place. Original ingredients, methods and allergen notes will be imported and checked before the library is complete.</p>
+    </section>
+    <section id="about" class="about">
+      <div><small>A PLACE AT THE TABLE</small><h2>Recipes worth<br><i>coming back to.</i></h2></div>
+      <p>From quick midweek dinners to weekend baking, find the recipes you love, keep the details close and print a copy for the kitchen.</p>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><b>R</b> recipes<span>.</span></a><span>Made for good food and good company.</span><span>© <span id="year"></span> Recipes</span></footer>
+  <dialog id="detail" aria-label="Recipe details"><button class="close" id="close" type="button" aria-label="Close recipe">×</button><div id="detailBody"></div></dialog>
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -28,16 +28,15 @@ function section(title,content){
   return '<section class="recipe-section"><h3>'+title+'</h3>'+content+'</section>';
 }
 function recipeMarkup(recipe){
-  const ingredients=Array.isArray(recipe.ingredients)&&recipe.ingredients.length
-    ?'<ul>'+recipe.ingredients.map(item=>'<li>'+safe(item)+'</li>').join("")+'</ul>'
-    :'<p class="missing">Original ingredients and quantities have not yet been imported from the source recipe sheet.</p>';
-  const method=Array.isArray(recipe.method)&&recipe.method.length
-    ?'<ol>'+recipe.method.map(step=>'<li>'+safe(step)+'</li>').join("")+'</ol>'
-    :'<p class="missing">The original cooking method has not yet been imported.</p>';
-  const allergens=Array.isArray(recipe.allergens)&&recipe.allergens.length
-    ?'<p>'+recipe.allergens.map(safe).join(", ")+'</p>'
-    :'<p class="missing">Allergen information is awaiting verification against the original recipe sheet. Do not use this page as an allergen reference yet.</p>';
-  return '<div class="recipe-detail"><a class="back-link" href="#collection" id="backToCollection">← Back to collection</a><span class="cat">'+safe(recipe.category)+'</span><h2 class="detailtitle">'+safe(recipe.title)+'</h2><p class="detail-intro">From the Recipes collection.</p>'+section("Ingredients",ingredients)+section("Method",method)+section("Allergen information",allergens)+'<p class="source-note">Recipe details are being migrated. Any section marked as awaiting import is intentionally left blank rather than guessed.</p><button class="print" id="printRecipe" type="button">Print this recipe</button></div>';
+  const details=(window.RECIPE_DETAILS||{})[recipe.title]||{};
+  const list=(items,ordered=false)=>Array.isArray(items)&&items.length?'<'+(ordered?'ol':'ul')+'>'+items.map(item=>'<li>'+safe(item)+'</li>').join('')+'</'+(ordered?'ol':'ul')+'>':'<p class="missing">Not yet imported from the source recipe sheet.</p>';
+  const sectionIf=(title,value)=>value?section(title,'<p>'+safe(value)+'</p>'):'';
+  const meta=[["Serves / makes",details.serves],["Preparation",details.preparation],["Cooking",details.cooking],["Total time",details.total],["Heat / oven setting",details.heat]].filter(x=>x[1]);
+  const metadata=meta.length?'<div class="recipe-meta">'+meta.map(x=>'<div><small>'+safe(x[0])+'</small><b>'+safe(x[1])+'</b></div>').join('')+'</div>':'';
+  const allergens=details.allergens?'<p>'+safe(details.allergens)+'</p>':'<p class="missing">Allergen information is awaiting verification against the original recipe sheet. Do not use this page as an allergen reference yet.</p>';
+  const extras=sectionIf("Nutritional considerations",details.nutrition)+sectionIf("Practical skills",details.skills)+sectionIf("Presentation",details.presentation);
+  const safety=details.safety?list(details.safety):'<p class="missing">Food-safety notes have not yet been imported.</p>';
+  return '<div class="recipe-detail"><a class="back-link" href="#collection" id="backToCollection">← Back to collection</a><span class="cat">'+safe(recipe.category)+'</span><h2 class="detailtitle">'+safe(recipe.title)+'</h2><p class="detail-intro">Prepare carefully. Work safely. Evaluate honestly.</p>'+metadata+section("Ingredients",list(details.ingredients))+section("Equipment",list(details.equipment))+section("Allergen information",allergens)+section("Method",list(details.method,true))+section("Food safety",safety)+extras+'<p class="source-note">Transcribed from the supplied recipe sheet. Check every packet and any substitutions; avoid cross-contact. Allergen information does not guarantee suitability for someone with an allergy.</p><button class="print" id="printRecipe" type="button">Print this recipe</button></div>';
 }
 function openRecipe(recipe){
   if(!recipe)return;

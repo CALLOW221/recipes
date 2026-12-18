@@ -1,4 +1,4 @@
-name: Publish temporary recipe preview
+name: Deploy Recipes to GitHub Pages
 
 on:
   push:
@@ -31,6 +31,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - name: Deploy preview
+      - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
